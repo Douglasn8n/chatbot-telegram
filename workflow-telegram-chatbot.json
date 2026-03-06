@@ -31,7 +31,7 @@
             {
               "id": "76ea59e3-6d59-400d-a6c6-ce7a70306251",
               "name": "queue",
-              "value": "={{ $json.message.text }}",
+              "value": "={{ $json.message.text.trim().toLowerCase() }}",
               "type": "string"
             },
             {
@@ -56,16 +56,14 @@
     {
       "parameters": {
         "url": "=http://api.openweathermap.org/geo/1.0/direct",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "openWeatherMapApi",
         "sendQuery": true,
         "queryParameters": {
           "parameters": [
             {
               "name": "q",
               "value": "={{ $json.queue }}, br"
-            },
-            {
-              "name": "appid",
-              "value": "={{ $json.appid }}"
             },
             {
               "name": "limit",
@@ -84,6 +82,12 @@
       "id": "5d0b33e9-e9ed-438e-9eff-30484b3c350e",
       "name": "Consulta coordenadas geograficas",
       "alwaysOutputData": true,
+      "credentials": {
+        "openWeatherMapApi": {
+          "id": "OG543IMY9E5Ugq2o",
+          "name": "OpenWeatherMap account"
+        }
+      },
       "onError": "continueRegularOutput"
     },
     {
@@ -172,7 +176,7 @@
     {
       "parameters": {
         "chatId": "={{ $('Telegram Trigger').item.json.message.chat.id }}",
-        "text": "=🌤️ A temperatura em {{ $('Consulta coordenadas geograficas').item.json.name }} é de {{ $json.main.temp.ceil() }} °C.",
+        "text": "=🌤️ A temperatura em {{ $('Consulta coordenadas geograficas').item.json.name }} é de {{ $json.main.temp.round() }} °C.",
         "additionalFields": {}
       },
       "type": "n8n-nodes-base.telegram",
@@ -218,9 +222,9 @@
     "Telegram Trigger": [
       {
         "json": {
-          "update_id": 164031943,
+          "update_id": 164031955,
           "message": {
-            "message_id": 9,
+            "message_id": 33,
             "from": {
               "id": 5863814275,
               "is_bot": false,
@@ -232,8 +236,8 @@
               "first_name": "Douglas",
               "type": "private"
             },
-            "date": 1772120273,
-            "text": "Lafaiete"
+            "date": 1772809235,
+            "text": "Belo Horizonte, MG"
           }
         },
         "pairedItem": {
@@ -326,7 +330,7 @@
     "binaryMode": "separate",
     "availableInMCP": false
   },
-  "versionId": "ca941c13-f58c-4974-8ac3-5e7a7dff19be",
+  "versionId": "9f9c44cb-01f3-442c-a3ab-783760d088b9",
   "meta": {
     "templateCredsSetupCompleted": true,
     "instanceId": "6a79e2f261b33aae1184ff6f4313f17d04446606af8fad91780b62e532153b96"
